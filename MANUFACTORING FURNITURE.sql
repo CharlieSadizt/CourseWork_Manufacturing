@@ -91,14 +91,23 @@ CREATE TABLE techprocess (
 	FOREIGN KEY (material_id) REFERENCES materials(id)
 );
 
-
 -- индексы по вн ключам
 CREATE INDEX idx_materials_supplier ON materials(supplier_id);
+
+CREATE INDEX idx_suppliers_person ON suppliers(person_id);
+
 CREATE INDEX idx_employees_vacancy ON employees(vacancy_id);
+CREATE INDEX idx_employees_person ON employees(person_id);
+
 CREATE INDEX idx_products_employee ON products(employee_id);
+
 CREATE INDEX idx_customers_person ON customers(person_id);
+
 CREATE INDEX idx_order_items_product ON order_items(product_id);
+
 CREATE INDEX idx_orders_customer ON orders(customer_id);
+CREATE INDEX idx_orders_order_item ON orders(order_item_id);
+
 CREATE INDEX idx_techprocess_product ON techprocess(product_id);
 CREATE INDEX idx_techprocess_material ON techprocess(material_id);
 
